@@ -1,1 +1,103 @@
 /* You can add global styles to this file, and also import other style files */
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+}
+.masonry-grid{                     /*Multi column layout model. This is not grid layout*/
+    column-count: 3;              /* Number of columns on desktop */
+    column-gap: 16px;
+    padding: 1rem;
+}
+
+  @media(max-width:900px){
+    .masonry-grid{
+        column-count: 2;
+    }
+  }
+
+  @media(max-width:600px){
+    .masonry-grid{
+        column-count: 1;
+    }
+  }
+
+  .result-head{
+    margin-top:16px;
+    font-size: 1.5rem;
+}
+
+  .tile {
+    position: relative;
+    overflow: hidden;
+    break-inside: avoid;          
+    margin-bottom: 16px;
+    border-radius: 8px;
+  }
+  
+  .tile img {
+    width: 100%;
+    display: block;
+    position: relative;
+  }
+  
+  /* Initially hide footer */
+  .tile-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: lightgray;
+    color: black;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: bold;
+  
+    /* Hidden by default */
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  
+  /* Show on hover */
+  .tile:hover .tile-footer {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 550;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background-color: black;
+    color: #fff;
+  }
+  
+  .btn-primary:hover {
+    background-color: #0056b3;
+  }
+  
+  .btn-secondary {
+    background-color: #6c757d;
+    color: #fff;
+  }
+  
+  .btn-secondary:hover {
+    background-color: #545b62;
+  }
+  
+  .btn-tertiary {
+    background-color: transparent;
+    color: black;
+  }
+  
+  .btn-tertiary:hover {
+    background-color: #e7f1ff;
+  }

@@ -1,0 +1,17 @@
+<nav class="navbar">
+    <div class="pacifico-regular ">PhotoExplorer</div>
+    <ul class="nav-items">
+        <button [routerLink]="['/']" class="btn-tertiary">Home</button>
+        <button [routerLink]="['/favorites']" class="btn-tertiary">Favorites</button>
+        @if(user()){
+            <img src="user-profile.svg" class="user-icon" alt="user-icon" />
+            <button (click)="logout()" class="btn-primary">Logout</button>
+        }
+        @else{
+             <button (click)="login()" class="btn-primary">Sign in</button>
+        }
+    </ul>
+ 
+</nav>
+
+

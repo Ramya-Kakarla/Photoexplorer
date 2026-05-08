@@ -1,0 +1,26 @@
+
+<div class="search-bar-container">
+    <input #inputRef (keyup.enter)="updateSearch(inputRef.value)" (focus)="onFocus()" (blur)="onBlur()" style="font-weight: 550;font-size: 16px;">
+    <button (click)="updateSearch(inputRef.value)">
+        <svg-icon src="/search.svg"></svg-icon>
+    </button>
+    @if((searchQuery().length > 0 && showHistory()) ){
+        <div #historyRef class="history-container">
+            <div style="float: right;">
+        
+                <button (click)="clearHistory()"> Clear </button>
+        
+            </div>
+            <ul>
+                @for(query of searchQuery(); track query){
+                    <li (click)="loadQuery(query)" style="cursor: pointer;">{{query}}</li>
+                }
+            </ul>
+        
+        </div>
+        }
+</div>
+
+
+
+

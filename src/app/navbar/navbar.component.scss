@@ -1,0 +1,49 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap; ;         /* allow items to wrap on small screens */
+    padding: 0 1rem;         /* horizontal padding */
+    height: auto;   
+       /* flexible height when wrapped */
+  }
+  
+  .nav-items {
+    display: flex;
+    align-items: center;
+    gap: 1rem;                         /* consistent gap between nav items */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-items button {
+    white-space: nowrap;     /* prevent text from breaking into multiple lines */
+  }
+  
+  .user-icon {
+    height: 32px;
+    width: 32px;
+    margin: -10px 16px;
+  }
+  
+  .pacifico-regular {
+    font-family: "Pacifico", cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 2rem;
+  }
+  
+  /* Medium screens: tablets */
+  @media (max-width: 700px) {
+    .navbar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .nav-items {
+      width: 100%;
+      justify-content: space-around;  /* or center */
+      gap:0.25rem;
+    }
+  }
+  

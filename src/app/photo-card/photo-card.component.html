@@ -1,0 +1,34 @@
+<div class="result-head">
+    @if(results && results.length > 0){
+    <strong>Showing results for "{{searchQuery()[0]}}" </strong>
+    }
+    @else{
+    <strong>No result found for "{{searchQuery()[0]}}"</strong>
+    }
+</div>
+<div class="masonry-grid">
+
+    @for(result of results; track result.id) {
+    <div class="tile">
+        <img [src]="result.src.large" [alt]="result.alt" loading="lazy" (click)="openDetailedPage(result)" />
+        <div class="tile-footer">
+            <span>{{ result.photographer | titlecase }}</span>
+            <button (click)="downloadImage(result.src.original, result.id)">Download</button>
+        </div>
+    </div>
+    }
+</div>
+
+@if(totalPages() > 1){
+    <div class="pagination">
+        <button class="pagination__button btn-primary" (click)="prevPage()" [disabled]="currentPage() == 1">
+          Previous
+        </button>
+        <span class="pagination__info">
+          Page {{ currentPage() }} of {{ totalPages() }}
+        </span>
+        <button class="pagination__button btn-primary" (click)="nextPage()" [disabled]="currentPage() == totalPages()">
+          Next
+        </button>
+      </div>
+}

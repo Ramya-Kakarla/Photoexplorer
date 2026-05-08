@@ -1,0 +1,14 @@
+
+
+<div class="masonry-grid">
+    
+    @for(result of favorites(); track result.id) {
+        <div class="tile">
+          <img [src]="result.src.large" [alt]="result.alt" loading="lazy" (click)="openDetailedPage(result)"/>
+          <div class="tile-footer">
+            <span>{{ result.photographer | titlecase  }}</span>
+            <button (click)="downloadImage(result.src.original, result.id)">Download</button>
+          </div>
+        </div>
+      }
+</div>

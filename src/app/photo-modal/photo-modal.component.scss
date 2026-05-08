@@ -1,0 +1,89 @@
+.photo-card {
+    max-width: 600px;
+    margin: 2rem auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    background: #fff;
+  }
+  
+  .photo-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    gap: 1rem;
+  }
+  
+  .photo-card__photographer {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #333;
+    flex-grow: 1;
+  }
+  
+  .photo-card__button {
+    padding: 0.4rem 0.8rem;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+  }
+  
+  .photo-card__favorite-icon {
+    font-size: 1.2rem;
+  }
+  
+  .photo-card__image-wrapper {
+    position: relative; /* needed for absolute arrows */
+    width: 100%;
+  }
+  
+  .photo-card__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  
+  .photo-card__nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.4);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  .photo-card__nav-arrow:hover {
+    background: rgba(0,0,0,0.7);
+  }
+  
+  .photo-card__nav-arrow--prev {
+    left: 1rem;
+  }
+  
+  .photo-card__nav-arrow--next {
+    right: 1rem;
+  }
+  
+  .photo-card__nav-arrow:disabled {
+    background: grey;
+    cursor: not-allowed;
+  }
+
+  @media(max-width:700px){
+    .photo-card {
+      margin: 18vh auto;
+    }
+  }
+
+  

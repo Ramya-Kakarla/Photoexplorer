@@ -1,0 +1,93 @@
+.search-bar-container {
+    display: flex;
+    justify-content: center;        /* center horizontally */
+    margin: 10vh 0 0;
+    position: relative;
+    width: 90%;                     /* responsive width */
+    max-width: 500px;               /* don’t let it get too big */
+    margin: 10vh auto 0;
+  }
+  
+  .search-bar-container input {
+    width: 100%;                    /* fill container width */
+    height: 8vh;                    /* adjust as needed */
+    padding-right: 48px;            /* space for the button */
+    box-sizing: border-box;
+    border-radius: 16px;
+    border: 1px solid lightgrey;
+    font-size: 16px;
+    font-weight: 550;
+    padding-left:8px;
+  }
+  
+  .search-bar-container button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    height: 24px;
+    width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .search-bar-container button:hover {
+    background-color: lightgray;
+    border-radius: 16px;
+    height: 24px;     /* keep height same instead of 6vh to avoid jump */
+  }
+  
+
+
+  .history-container {
+    position: absolute;
+    top: 100%;                 /* place directly below the search bar */
+    left: 0;                   /* start from the left of container */
+    width: 100%;               /* same width as search-bar-container */
+    background-color: white;
+    border: 1px solid lightgrey;
+    border-radius: 16px;
+    margin-top: 4px;           /* small gap below input */
+    z-index: 10;               /* ensure it appears above other content */
+  }
+  
+
+.history-container button {
+    background-color: transparent;
+    border: none;
+    margin: 8px;
+    position: absolute;
+    top: 8px;
+}
+
+.history-container button:hover {
+    background-color: lightgrey;
+    border-radius: 8px;
+}
+
+.history-container ul {
+    list-style-type: none;
+    padding: 16px 8px 0px 8px;
+}
+
+@media(max-width:700px){
+    .search-bar-container {
+        width: 80%;
+        margin-top:70px
+      }
+    
+      .search-bar-container input {
+        height: 7vh;  
+      }
+ 
+      .search-bar-container svg {
+        width: 20px;
+        height: 20px;
+      }
+}
+

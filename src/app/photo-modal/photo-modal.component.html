@@ -1,0 +1,43 @@
+
+
+ @if(photoDetails){
+    <div class="photo-card">
+      <div class="photo-card__header">
+        <span class="photo-card__photographer">{{ photoDetails.photographer }}</span>
+  
+        <button class="photo-card__button btn-primary" (click)="saveToFavorites(photoDetails)">
+          @if(photoDetails) {
+            <span>
+            {{ isFavorite(photoDetails.id) ? '❤️' : '🤍' }}
+          </span>
+        }
+        </button>
+  
+        <button class="photo-card__button btn-primary"
+          (click)="downloadImage(photoDetails.src.original, photoDetails.id)">
+          Download
+        </button>
+      </div>
+  
+      <div class="photo-card__image-wrapper">
+        <img class="photo-card__image" [src]="photoDetails.src.large" [alt]="photoDetails.alt">
+
+        @if((photoList?.length ?? 0) > 1) {
+          <button
+            class="photo-card__nav-arrow photo-card__nav-arrow--prev"
+            (click)="prevPhoto()"
+            [disabled]="currentIndex === 0">
+            ‹
+          </button>
+  
+          <button
+            class="photo-card__nav-arrow photo-card__nav-arrow--next"
+            (click)="nextPhoto()"
+            [disabled]="currentIndex === photoList.length - 1">
+            ›
+          </button>
+        }
+      </div>
+    </div>
+  }
+   
